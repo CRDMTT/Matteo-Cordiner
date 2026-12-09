@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matteo Cordiner — Videomaker</title>
+  <meta name="description" content="Matteo Cordiner, videomaker freelance a Roma. Film e progetti di motorsport, matrimoni e brand, dalla ripresa al color grading.">
+  <meta name="theme-color" content="#111110">
+  <meta property="og:title" content="Matteo Cordiner — Videomaker">
+  <meta property="og:description" content="Film e progetti di motorsport, matrimoni e brand. Riprese, montaggio e color grading.">
+  <meta property="og:type" content="website">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="logo" href="#top">Matteo Cordiner</a>
+  <button class="burger" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#lavori">Lavori</a>
+    <a href="#info">Info</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-media" id="hero-media" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <a class="hero-link" href="#lavori">Esplora<span>↓</span></a>
+    </div>
+    <div class="hero-foot"><span>Roma · Italia</span><span>Film, persone, emozioni</span></div>
+  </section>
+
+  <section id="lavori" class="work-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Selezione · 01—04</p>
+        <h2>Film e progetti</h2>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filtra i progetti">
+        <button class="chip active" data-filter="all">Tutti</button>
+        <button class="chip" data-filter="motorsport">Motorsport</button>
+        <button class="chip" data-filter="matrimoni">Matrimoni</button>
+        <button class="chip" data-filter="brand">Brand &amp; social</button>
+      </div>
+    </div>
+    <div class="grid" id="video-grid"></div>
+  </section>
+
+  <section id="info" class="info-section">
+    <div class="info-heading">
+      <p class="eyebrow">02 / Info</p>
+      <h2>Matteo<br><em>Cordiner</em></h2>
+    </div>
+    <div class="info-copy">
+      <p class="info-lead">Videomaker freelance a Roma. Mi occupo di riprese, montaggio e color grading.</p>
+      <div class="disciplines">
+        <div><span>01</span><p><strong>Motorsport</strong>Gare, trackday e storie di pista.</p></div>
+        <div><span>02</span><p><strong>Matrimoni</strong>Il giorno com'è stato, senza pose forzate.</p></div>
+        <div><span>03</span><p><strong>Brand &amp; social</strong>Video e contenuti per aziende e professionisti.</p></div>
+      </div>
+      <p class="info-note">Color grading in DaVinci Resolve, di cui sono certificato. Per le gare mi sposto anche fuori Roma. Sviluppo web disponibile su richiesta.</p>
+    </div>
+  </section>
+
+  <section id="contatti" class="contact-section">
+    <p class="eyebrow">03 / Contatti</p>
+    <div class="contact-main">
+      <h2>Hai un progetto<br><em>in mente?</em></h2>
+      <div>
+        <p>Raccontami cosa stai preparando. Ti rispondo con una proposta chiara.</p>
+        <div class="contact-actions">
+          <a id="c-mail" class="contact-link" href="#">Email <span>↗</span></a>
+          <a id="c-wa" class="contact-link" href="#" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+          <a id="c-ig" class="contact-link" href="#" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="logo" href="#top">Matteo Cordiner</a>
+  <span>Videomaker · <span id="f-city"></span></span>
+  <span>© <span id="year"></span></span>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
