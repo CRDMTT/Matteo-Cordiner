@@ -23,7 +23,7 @@ Per usare il video nell'hero, aggiungi il file `media/hero.mp4`. Il video viene 
 
 La pagina di ingresso è `index.html` nella cartella principale. Quando Pages è disponibile, seleziona nelle impostazioni della repository **Settings → Pages → Deploy from a branch**, poi `main` e `/ (root)`.
 
-La repository è privata. In base al piano GitHub, Pages può richiedere un upgrade oppure che la repository diventi pubblica. Rendendola pubblica, anche il codice sorgente sarà visibile.
+La repository è pubblica e GitHub Pages pubblica il sito da `main` / root. L'indirizzo attuale è https://crdmtt.github.io/Matteo-Cordiner/. Anche il codice sorgente è visibile a tutti.
 
 ## Dominio personalizzato
 
