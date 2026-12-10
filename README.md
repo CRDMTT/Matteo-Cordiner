@@ -1,40 +1,40 @@
-# Matteo Cordiner — Videomaker
+# Matteo Cordiner — Videographer
 
-Portfolio statico multipagina realizzato con HTML, CSS e JavaScript. Non richiede build o dipendenze.
+Multipage static portfolio built with HTML, CSS, and JavaScript. No build step or dependencies are required.
 
-## File principali
+## Main files
 
-- `index.html`: homepage con video hero.
-- `work.html`: griglia filtrabile di tutti i progetti.
-- `overview.html`: elenco completo dei progetti con link alle pagine di dettaglio.
-- `about.html`: informazioni e contatti.
-- `project.html`: modello della pagina dettaglio, selezionata tramite ID Vimeo nell'URL.
-- `style.css`: layout responsive e stile.
-- `script.js`: menu, filtri portfolio, overview, player Vimeo custom, galleria e link contatti.
-- `config.js`: recapiti, video e URL Vimeo del video hero.
-- `.nojekyll`: evita l'elaborazione Jekyll da parte di GitHub Pages.
-- `media/hero.mp4`: percorso previsto per il video di sfondo (da aggiungere).
+- `index.html`: homepage with the hero video.
+- `work.html`: filterable grid of all projects.
+- `overview.html`: complete project list with links to detail pages.
+- `about.html`: about information and contact details.
+- `project.html`: project detail template, selected by Vimeo ID in the URL.
+- `style.css`: responsive layout and styling.
+- `script.js`: menu, portfolio filters, overview, custom Vimeo player, gallery, and contact links.
+- `config.js`: contact details, videos, and hero Vimeo URL.
+- `.nojekyll`: prevents Jekyll processing on GitHub Pages.
+- `media/hero.mp4`: suggested path for a local background video (add the file if needed).
 
-## Aggiornare i video
+## Updating videos
 
-Modifica `VIDEOS` in `config.js`. Per ciascun video inserisci l'ID Vimeo, la categoria (`motorsport`, `matrimoni`, `brand` o `color`) e il titolo da mostrare. Per i video non in elenco, inserisci anche l'hash Vimeo.
+Edit `VIDEOS` in `config.js`. For each video, add its Vimeo ID, category (`motorsport`, `weddings`, `brand`, or `color`), and display title. For unlisted videos, also add the Vimeo hash.
 
-Ogni progetto nella pagina Lavori apre `project.html?id=ID_VIMEO`. Le immagini di anteprima vengono caricate da Vimeo. Per aggiungere immagini still personalizzate a un progetto, inserisci un array `stills` con i relativi percorsi immagine; se manca, viene mostrata la miniatura Vimeo.
+Each project in Work links to `project.html?id=VIMEO_ID`. Preview images are loaded from Vimeo. To add custom stills to a project, provide a `stills` array with image paths; if none is provided, the Vimeo thumbnail is used.
 
-Il video indicato in `SITE.heroVideo` viene riprodotto nell'hero come video di sfondo, in loop, senza audio e senza controlli. L'iframe non è interattivo. Puoi usare anche un percorso a un file video locale.
+The video in `SITE.heroVideo` plays in the homepage hero as a silent, non-interactive looping background. A local video file path can also be used.
 
-## Pubblicazione con GitHub Pages
+## Publishing with GitHub Pages
 
-La pagina di ingresso è `index.html` nella cartella principale. Quando Pages è disponibile, seleziona nelle impostazioni della repository **Settings → Pages → Deploy from a branch**, poi `main` e `/ (root)`.
+The entry page is `index.html` in the repository root. To enable Pages, open the repository's **Settings → Pages**, select **Deploy from a branch**, then choose `main` and `/ (root)`.
 
-La repository è pubblica e GitHub Pages pubblica il sito da `main` / root. L'indirizzo attuale è https://crdmtt.github.io/Matteo-Cordiner/. Anche il codice sorgente è visibile a tutti.
+The repository is public and GitHub Pages publishes the site from `main` / root. Current site URL: https://crdmtt.github.io/Matteo-Cordiner/. The source code is also public.
 
-## Dominio personalizzato
+## Custom domain
 
-Quando hai scelto il dominio:
+Once you have chosen a domain:
 
-1. Inseriscilo in **Settings → Pages → Custom domain**.
-2. Configura i record DNS indicati da GitHub presso il gestore del dominio.
-3. Dopo la verifica DNS, abilita **Enforce HTTPS**.
+1. Add it under **Settings → Pages → Custom domain**.
+2. Configure the DNS records provided by GitHub with your domain registrar.
+3. After DNS verification, enable **Enforce HTTPS**.
 
-Non aggiungere un file `CNAME` finché il dominio non è stato scelto.
+Do not add a `CNAME` file until you have chosen a domain.

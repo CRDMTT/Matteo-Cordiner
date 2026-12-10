@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Info e contatti — Matteo Cordiner</title>
-  <meta name="description" content="Scopri Matteo Cordiner, videomaker freelance a Roma, e contattalo per il tuo prossimo progetto.">
+  <title>About &amp; Contact — Matteo Cordiner</title>
+  <meta name="description" content="Meet Matteo Cordiner, a freelance videographer based in Rome, and get in touch about your next project.">
   <meta name="theme-color" content="#111110">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +18,11 @@
 </header>
 
 <div class="nav">
-  <button class="burger" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
-  <nav id="menu">
-    <a href="work.html">Lavori</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" aria-label="Main navigation">
+    <a href="work.html">Work</a>
     <a href="overview.html">Overview</a>
-    <a href="about.html" aria-current="page">Info</a>
+    <a href="about.html" aria-current="page">About</a>
   </nav>
 </div>
 
@@ -30,10 +30,13 @@
   <section class="about-profile">
     <aside class="about-sidebar" id="contatti">
       <div>
-        <p class="eyebrow">Contatti</p>
+        <p class="eyebrow">Contact</p>
         <div class="contact-actions">
           <a id="c-mail" class="contact-link" href="#">Email <span>↗</span></a>
-          <a id="c-wa" class="contact-link" href="#" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+          <a id="c-wa" class="contact-link" href="#" target="_blank" rel="noopener">
+            <span class="contact-link-label">WhatsApp<small id="c-wa-number"></small></span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
       <div>
@@ -43,33 +46,37 @@
           <a id="c-vimeo" class="contact-link" href="#" target="_blank" rel="noopener">Vimeo <span>↗</span></a>
         </div>
       </div>
-      <p class="about-response">Hai un progetto?<br>Ti rispondo in poco tempo.</p>
+      <p class="about-response">Have a project in mind?<br>I'll get back to you soon.</p>
     </aside>
 
     <div class="about-copy">
-      <p class="eyebrow">About</p>
-      <p class="info-lead">Videomaker freelance a Roma. Mi occupo di riprese, montaggio e color grading.</p>
-      <p class="about-description">Seguo ogni progetto dalla ripresa alla post-produzione, lavorando con camere cinema Sony e costruendo un linguaggio visivo adatto alla storia da raccontare.</p>
-      <div class="disciplines">
-        <div><span>01</span><p><strong>Riprese con camere cinema Sony</strong></p></div>
-        <div><span>02</span><p><strong>Montaggio professionale per social, documentari e interviste</strong></p></div>
-        <div><span>03</span><p><strong>Color grading per videoclip, film e documentari</strong></p></div>
+      <div class="about-intro">
+        <p class="eyebrow">About</p>
+        <p class="info-lead">Freelance videographer based in Rome, specializing in filming, editing, and color grading.</p>
+        <p class="about-description">I handle every project from filming through post-production, using Sony cinema cameras and shaping a visual language tailored to each story.</p>
       </div>
-      <p class="info-note">Certificato ufficiale Blackmagic Design</p>
+      <div class="about-details">
+        <div class="disciplines">
+          <div><span>01</span><p><strong>Cinematography with Sony cinema cameras</strong></p></div>
+          <div><span>02</span><p><strong>Professional editing for social media, documentaries, and interviews</strong></p></div>
+          <div><span>03</span><p><strong>Color grading for music videos, films, and documentaries</strong></p></div>
+        </div>
+        <p class="info-note">Blackmagic Design certified</p>
+      </div>
     </div>
   </section>
 
-  <section class="about-gallery" aria-label="Progetti selezionati">
+  <section class="about-gallery" aria-label="Selected projects">
     <figure>
-      <a class="about-shot" data-video-id="1243314658" href="project.html?id=1243314658" aria-label="Apri il progetto Rally di Roma"></a>
-      <figcaption>Rally di Roma · Motorsport</figcaption>
+      <a class="about-shot" data-video-id="1243314658" href="project.html?id=1243314658" aria-label="Open Rome Rally project"></a>
+      <figcaption>Rome Rally · Motorsport</figcaption>
     </figure>
     <figure>
-      <a class="about-shot" data-video-id="1243307510" href="project.html?id=1243307510" aria-label="Apri il progetto DBBAR Opening"></a>
+      <a class="about-shot" data-video-id="1243307510" href="project.html?id=1243307510" aria-label="Open DBBAR Opening project"></a>
       <figcaption>DBBAR · Brand &amp; Social</figcaption>
     </figure>
     <figure>
-      <a class="about-shot" data-video-id="1250621566" href="project.html?id=1250621566" aria-label="Apri il progetto Kart Lonato"></a>
+      <a class="about-shot" data-video-id="1250621566" href="project.html?id=1250621566" aria-label="Open Kart Lonato project"></a>
       <figcaption>Kart Lonato · Color</figcaption>
     </figure>
   </section>
@@ -77,7 +84,7 @@
 
 <footer class="footer">
   <a class="logo" href="index.html#top">Matteo Cordiner</a>
-  <a href="work.html">Lavori ↗</a>
+  <a href="work.html">Work ↗</a>
   <a href="overview.html">Overview ↗</a>
   <span>© <span id="year"></span></span>
 </footer>

@@ -1,7 +1,7 @@
 (function () {
   var S = window.SITE || {};
   var V = window.VIDEOS || [];
-  var LABELS = { motorsport: "Motorsport", matrimoni: "Matrimoni", brand: "Brand & social", color: "Color" };
+  var LABELS = { motorsport: "Motorsport", weddings: "Weddings", brand: "Brand & Social", color: "Color Grading" };
 
   function $(id) { return document.getElementById(id); }
 
@@ -18,7 +18,7 @@
 
   function createMailUrl() {
     var email = S.email[0] + "@" + S.email[1];
-    return "mailto:" + email + "?subject=" + encodeURIComponent("Richiesta preventivo");
+    return "mailto:" + email + "?subject=" + encodeURIComponent("Project inquiry");
   }
 
   function createWhatsappUrl() {
@@ -27,6 +27,7 @@
 
   bindProtectedContact("c-mail", createMailUrl, false);
   bindProtectedContact("c-wa", createWhatsappUrl, true);
+  if ($("c-wa-number")) $("c-wa-number").textContent = S.whatsapp.join(" ");
   if ($("c-ig")) $("c-ig").href = "https://instagram.com/" + S.instagram;
   if ($("c-vimeo") && S.vimeo) $("c-vimeo").href = S.vimeo;
   if ($("home-ig")) $("home-ig").href = "https://instagram.com/" + S.instagram;
@@ -72,7 +73,7 @@
       sizeHomeTitle();
       window.addEventListener("resize", sizeHomeTitle);
     } else {
-      console.error("Impossibile misurare il titolo della homepage per l'effetto digitazione.");
+      console.error("Unable to measure the homepage title for the typewriter effect.");
     }
 
     function typeTitle() {
@@ -111,21 +112,41 @@
       var heroMatch = heroUrl.pathname.match(/\/(?:video\/)?(\d+)/);
       if (heroMatch) {
         var heroHash = heroUrl.pathname.match(/\/\d+\/([a-zA-Z0-9]+)/);
-        var heroFrame = document.createElement("iframe");
-        heroFrame.title = "Video di sfondo";
-        heroFrame.tabIndex = -1;
-        heroFrame.setAttribute("aria-hidden", "true");
-        heroFrame.setAttribute("loading", "eager");
-        heroFrame.setAttribute("fetchpriority", "high");
-        heroFrame.allow = "autoplay; fullscreen; picture-in-picture";
-        heroFrame.src = "https://player.vimeo.com/video/" + heroMatch[1] +
+        var heroFrame = $("hero-frame");
+        var heroSrc = "https://player.vimeo.com/video/" + heroMatch[1] +
           "?background=1&autoplay=1&loop=1&muted=1&controls=0&title=0&byline=0&portrait=0&app_id=122963" +
           (heroHash ? "&h=" + encodeURIComponent(heroHash[1]) : "");
-        $("hero-media").appendChild(heroFrame);
+        var videoId = heroMatch[1];
+        var videoHash = heroHash ? heroHash[1] : "";
+        if (heroFrame) {
+          if (heroFrame.getAttribute("data-video-id") !== videoId ||
+              heroFrame.getAttribute("data-video-hash") !== videoHash) {
+            heroFrame.setAttribute("data-video-id", videoId);
+            heroFrame.setAttribute("data-video-hash", videoHash);
+            heroFrame.src = heroSrc;
+          }
+        } else {
+          heroFrame = document.createElement("iframe");
+          heroFrame.id = "hero-frame";
+          heroFrame.title = "Background video";
+          heroFrame.tabIndex = -1;
+          heroFrame.setAttribute("aria-hidden", "true");
+          heroFrame.setAttribute("loading", "eager");
+          heroFrame.setAttribute("fetchpriority", "high");
+          heroFrame.allow = "autoplay; fullscreen; picture-in-picture";
+          heroFrame.setAttribute("data-video-id", videoId);
+          heroFrame.setAttribute("data-video-hash", videoHash);
+          heroFrame.src = heroSrc;
+          $("hero-media").appendChild(heroFrame);
+        }
       } else {
-        console.error("URL Vimeo non valido per il video hero:", S.heroVideo);
+        var invalidHeroFrame = $("hero-frame");
+        if (invalidHeroFrame) invalidHeroFrame.remove();
+        console.error("Invalid Vimeo URL for the hero video:", S.heroVideo);
       }
     } else {
+      var previousHeroFrame = $("hero-frame");
+      if (previousHeroFrame) previousHeroFrame.remove();
       var heroVideo = document.createElement("video");
       heroVideo.src = S.heroVideo;
       heroVideo.autoplay = true;
@@ -136,20 +157,35 @@
       heroVideo.setAttribute("playsinline", "");
       $("hero-media").appendChild(heroVideo);
     }
+  } else {
+    var disabledHeroFrame = $("hero-frame");
+    if (disabledHeroFrame) disabledHeroFrame.remove();
   }
 
   var burger = document.querySelector(".burger");
   var menu = $("menu");
   if (burger && menu) {
+    function setMenuOpen(open) {
+      menu.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("menu-open", open);
+      if (open) menu.querySelector("a").focus();
+      else (window.innerWidth <= 760 ? burger : menu.querySelector("a")).focus();
+    }
+
     burger.addEventListener("click", function () {
-      var open = menu.classList.toggle("open");
-      burger.setAttribute("aria-expanded", open);
+      setMenuOpen(!menu.classList.contains("open"));
     });
     menu.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        menu.classList.remove("open");
-        burger.setAttribute("aria-expanded", false);
-      }
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest("a") || e.target === menu) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) setMenuOpen(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 760 && menu.classList.contains("open")) setMenuOpen(false);
     });
   }
 
@@ -176,9 +212,9 @@
         sdk.src = "https://player.vimeo.com/api/player.js";
         sdk.onload = function () {
           if (window.Vimeo && window.Vimeo.Player) resolve(window.Vimeo.Player);
-          else reject(new Error("Vimeo Player API non disponibile."));
+          else reject(new Error("Vimeo Player API is unavailable."));
         };
-        sdk.onerror = function () { reject(new Error("Caricamento Vimeo Player API non riuscito.")); };
+        sdk.onerror = function () { reject(new Error("Failed to load the Vimeo Player API.")); };
         document.head.appendChild(sdk);
       });
     }
@@ -202,10 +238,10 @@
     var controls = document.createElement("div");
     controls.className = "player-controls";
     controls.innerHTML =
-      '<button class="player-toggle" type="button" aria-label="Riproduci video">▶</button>' +
+      '<button class="player-toggle" type="button" aria-label="Play video">▶</button>' +
       '<span class="player-time"><span class="player-current">0:00</span><span aria-hidden="true"> / </span><span class="player-duration">0:00</span></span>' +
       '<input class="player-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posizione del video">' +
-      '<button class="player-mute" type="button" aria-label="Disattiva audio">♫</button>' +
+      '<button class="player-mute" type="button" aria-label="Mute audio">♫</button>' +
       '<button class="player-fullscreen" type="button" aria-label="Schermo intero">⛶</button>' +
       '<span class="player-status" aria-live="polite"></span>';
     shell.append(iframe, controls);
@@ -229,10 +265,10 @@
     }
 
     setControlsEnabled(false);
-    status.textContent = "Caricamento video...";
+    status.textContent = "Loading video...";
 
     function showError() {
-      status.textContent = "Impossibile riprodurre questo video.";
+      status.textContent = "Unable to play this video.";
     }
 
     function showFatalError() {
@@ -253,7 +289,7 @@
       var nextMuted = !isMuted;
       handleAction(player.setMuted(nextMuted).then(function () {
         isMuted = nextMuted;
-        mute.setAttribute("aria-label", isMuted ? "Attiva audio" : "Disattiva audio");
+        mute.setAttribute("aria-label", isMuted ? "Unmute audio" : "Mute audio");
         mute.textContent = isMuted ? "♪" : "♫";
       }));
     });
@@ -273,18 +309,18 @@
       player.on("play", function () {
         isPlaying = true;
         toggle.textContent = "Ⅱ";
-        toggle.setAttribute("aria-label", "Metti in pausa");
+        toggle.setAttribute("aria-label", "Pause video");
         status.textContent = "";
       });
       player.on("pause", function () {
         isPlaying = false;
         toggle.textContent = "▶";
-        toggle.setAttribute("aria-label", "Riproduci video");
+        toggle.setAttribute("aria-label", "Play video");
       });
       player.on("ended", function () {
         isPlaying = false;
         toggle.textContent = "▶";
-        toggle.setAttribute("aria-label", "Riproduci video");
+        toggle.setAttribute("aria-label", "Play video");
       });
       player.on("timeupdate", function (data) {
         current.textContent = formatTime(data.seconds);
@@ -297,7 +333,7 @@
         setControlsEnabled(true);
         return player.getMuted().then(function (muted) {
           isMuted = muted;
-          mute.setAttribute("aria-label", isMuted ? "Attiva audio" : "Disattiva audio");
+          mute.setAttribute("aria-label", isMuted ? "Unmute audio" : "Mute audio");
           mute.textContent = isMuted ? "♪" : "♫";
         });
       });
@@ -312,7 +348,7 @@
     var thumb = document.createElement("a");
     thumb.className = "thumb";
     thumb.href = "project.html?id=" + encodeURIComponent(video.id);
-    thumb.setAttribute("aria-label", "Apri progetto: " + video.titolo);
+    thumb.setAttribute("aria-label", "Open project: " + video.titolo);
     thumb.innerHTML = '<span class="play" aria-hidden="true"></span>';
 
     fetch("https://vimeo.com/api/oembed.json?width=1200&url=" + encodeURIComponent(vimeoUrl(video)))
@@ -339,20 +375,20 @@
   document.querySelectorAll(".about-shot[data-video-id]").forEach(function (shot) {
     var video = V.find(function (item) { return item.id === shot.dataset.videoId; });
     if (!video) {
-      console.error("Video in evidenza non trovato nella configurazione:", shot.dataset.videoId);
+      console.error("Featured video not found in the configuration:", shot.dataset.videoId);
       return;
     }
 
     fetch("https://vimeo.com/api/oembed.json?width=1200&url=" + encodeURIComponent(vimeoUrl(video)))
       .then(function (response) {
-        return response.ok ? response.json() : Promise.reject(new Error("Anteprima Vimeo non disponibile."));
+        return response.ok ? response.json() : Promise.reject(new Error("Vimeo preview unavailable."));
       })
       .then(function (data) {
-        if (!data.thumbnail_url) throw new Error("Vimeo non ha restituito un'immagine di anteprima.");
+        if (!data.thumbnail_url) throw new Error("Vimeo did not return a preview image.");
         shot.style.backgroundImage = "url(" + data.thumbnail_url + ")";
       })
       .catch(function (error) {
-        console.error("Impossibile caricare l'anteprima del progetto in evidenza.", error);
+        console.error("Unable to load the featured project preview.", error);
       });
   });
 
@@ -408,10 +444,10 @@
     var empty = $("project-stills-empty");
 
     if (!video) {
-      document.title = "Progetto non trovato — Matteo Cordiner";
-      title.textContent = "Progetto non trovato";
+      document.title = "Project not found — Matteo Cordiner";
+      title.textContent = "Project not found";
       category.textContent = "Portfolio";
-      mount.textContent = "Questo progetto non è disponibile.";
+      mount.textContent = "This project is unavailable.";
       $("project-detail").classList.add("project-not-found");
       return;
     }
@@ -442,15 +478,15 @@
     } else {
       fetch("https://vimeo.com/api/oembed.json?width=1600&url=" + encodeURIComponent(vimeoUrl(video)))
         .then(function (response) {
-          return response.ok ? response.json() : Promise.reject(new Error("Anteprima Vimeo non disponibile."));
+          return response.ok ? response.json() : Promise.reject(new Error("Vimeo preview unavailable."));
         })
         .then(function (data) {
-          if (!data.thumbnail_url) throw new Error("Vimeo non ha restituito un'immagine di anteprima.");
-          appendStill(data.thumbnail_url, video.titolo + " — anteprima", "Anteprima Vimeo");
+          if (!data.thumbnail_url) throw new Error("Vimeo did not return a preview image.");
+          appendStill(data.thumbnail_url, video.titolo + " — preview", "Vimeo preview");
           empty.hidden = true;
         })
         .catch(function (error) {
-          console.error("Impossibile caricare l'anteprima del progetto.", error);
+          console.error("Unable to load the project preview.", error);
           empty.hidden = false;
         });
     }

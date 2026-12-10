@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Progetto — Matteo Cordiner</title>
-  <meta name="description" content="Film e progetti di Matteo Cordiner.">
+  <title>Project — Matteo Cordiner</title>
+  <meta name="description" content="Films and projects by Matteo Cordiner.">
   <meta name="theme-color" content="#111110">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,38 +18,38 @@
 </header>
 
 <div class="nav">
-  <button class="burger" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
-  <nav id="menu">
-    <a href="work.html" aria-current="page">Lavori</a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" aria-label="Main navigation">
+    <a href="work.html" aria-current="page">Work</a>
     <a href="overview.html">Overview</a>
-    <a href="about.html">Info</a>
+    <a href="about.html">About</a>
   </nav>
 </div>
 
 <main id="project-detail" class="project-page">
   <section class="project-header">
-    <a class="back-link" href="work.html">← Tutti i lavori</a>
-    <p class="eyebrow" id="project-category">Progetto</p>
-    <h1 id="project-title">Caricamento…</h1>
+    <a class="back-link" href="work.html">← All projects</a>
+    <p class="eyebrow" id="project-category">Project</p>
+    <h1 id="project-title">Loading…</h1>
   </section>
-  <section class="project-player" aria-label="Video del progetto">
+  <section class="project-player" aria-label="Project video">
     <div id="project-player-mount"></div>
   </section>
   <section class="project-stills">
     <div class="project-stills-heading">
-      <p class="eyebrow">Selezione visiva</p>
-      <h2>Stills del progetto</h2>
+      <p class="eyebrow">Selected stills</p>
+      <h2>Project stills</h2>
     </div>
     <div class="still-grid" id="project-still-grid"></div>
-    <p class="stills-empty" id="project-stills-empty">Le immagini del progetto verranno aggiunte qui.</p>
+    <p class="stills-empty" id="project-stills-empty">Project stills will appear here.</p>
   </section>
 </main>
 
 <footer class="footer">
   <a class="logo" href="index.html#top">Matteo Cordiner</a>
-  <a href="work.html">Tutti i lavori ↗</a>
+  <a href="work.html">All projects ↗</a>
   <a href="overview.html">Overview ↗</a>
-  <a href="about.html#contatti">Contatti ↗</a>
+  <a href="about.html#contatti">Contact ↗</a>
 </footer>
 
 <script src="config.js"></script>
