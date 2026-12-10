@@ -12,9 +12,8 @@ window.SITE = {
   whatsapp: ["349", "637", "7139"],       // parti del numero, senza + né spazi
   citta: "Roma",
 
-  // Video di sfondo previsto in media/hero.mp4. Lascia vuoto per disattivarlo.
-  // Meglio un file leggero (sotto i 6-8 MB, 720p, senza audio).
-  heroVideo: "media/hero.mp4",
+  // URL Vimeo del video di sfondo: viene riprodotto in loop, senza audio e senza controlli.
+  heroVideo: "https://vimeo.com/1254190330?share=copy&fl=sv&fe=ci",
 
   // Foto per la sezione "Chi sono" (opzionale), ad esempio "img/matteo.jpg"
   fotoProfilo: "",
@@ -63,7 +62,4 @@ window.TESTIMONIANZE = [
    --------------------------------------------------------- */
 window.VIDEOS = [
   { id: "1243314658", hash: "", cat: "motorsport", titolo: "RALLY DI ROMA - HIGHLIGHTS_2" },
-  { id: "000000002", hash: "", cat: "motorsport", titolo: "GT Weekend – titolo di esempio" },
-  { id: "000000003", hash: "", cat: "matrimoni",  titolo: "Wedding Film – titolo di esempio" },
-  { id: "000000004", hash: "", cat: "brand",      titolo: "Spot per brand – titolo di esempio" },
 ];

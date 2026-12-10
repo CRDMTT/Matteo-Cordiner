@@ -6,8 +6,8 @@ Portfolio statico realizzato con HTML, CSS e JavaScript. Non richiede build o di
 
 - `index.html`: contenuti e struttura della pagina.
 - `style.css`: layout responsive e stile.
-- `script.js`: menu, filtri portfolio, player Vimeo e link contatti.
-- `config.js`: recapiti, video e percorso del video hero.
+- `script.js`: menu, filtri portfolio, player Vimeo custom e link contatti.
+- `config.js`: recapiti, video e URL Vimeo del video hero.
 - `.nojekyll`: evita l'elaborazione Jekyll da parte di GitHub Pages.
 - `media/hero.mp4`: percorso previsto per il video di sfondo (da aggiungere).
 
@@ -15,9 +15,9 @@ Portfolio statico realizzato con HTML, CSS e JavaScript. Non richiede build o di
 
 Modifica `VIDEOS` in `config.js`. Per ciascun video inserisci l'ID Vimeo, la categoria (`motorsport`, `matrimoni` o `brand`) e il titolo da mostrare. Per i video non in elenco, inserisci anche l'hash Vimeo.
 
-Il primo progetto è il video "RALLY DI ROMA - HIGHLIGHTS_2". Le miniature vengono caricate da Vimeo; il player si apre al clic.
+Il progetto attualmente configurato è "RALLY DI ROMA - HIGHLIGHTS_2". Le miniature vengono caricate da Vimeo; al clic si apre il player con controlli custom, senza i controlli Vimeo.
 
-Per usare il video nell'hero, aggiungi il file `media/hero.mp4`. Il video viene riprodotto in loop, senza audio e con autoplay.
+Il video indicato in `SITE.heroVideo` viene riprodotto nell'hero come video di sfondo, in loop, senza audio e senza controlli. L'iframe non è interattivo. Puoi usare anche un percorso a un file video locale.
 
 ## Pubblicazione con GitHub Pages
 
