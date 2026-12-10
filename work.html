@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lavori — Matteo Cordiner</title>
+  <meta name="description" content="Selezione di film e progetti di Matteo Cordiner: motorsport, brand e color grading.">
+  <meta name="theme-color" content="#111110">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="site-name" href="index.html#top">Matteo Cordiner</a>
+</header>
+
+<div class="nav">
+  <button class="burger" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="work.html" aria-current="page">Lavori</a>
+    <a href="overview.html">Overview</a>
+    <a href="about.html">Info</a>
+  </nav>
+</div>
+
+<main>
+  <section class="work-section work-page">
+    <div class="work-toolbar">
+      <div class="filters" role="tablist" aria-label="Filtra i progetti">
+        <button class="chip active" data-filter="all">Tutti</button>
+        <button class="chip" data-filter="motorsport">Motorsport</button>
+        <button class="chip" data-filter="brand">Brand &amp; Social</button>
+        <button class="chip" data-filter="color">Color</button>
+      </div>
+    </div>
+    <div class="grid" id="video-grid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="logo" href="index.html#top">Matteo Cordiner</a>
+  <span>Videomaker · Roma</span>
+  <a href="overview.html">Overview ↗</a>
+  <a href="about.html">Info e contatti ↗</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

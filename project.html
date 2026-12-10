@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progetto — Matteo Cordiner</title>
+  <meta name="description" content="Film e progetti di Matteo Cordiner.">
+  <meta name="theme-color" content="#111110">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="site-name" href="index.html#top">Matteo Cordiner</a>
+</header>
+
+<div class="nav">
+  <button class="burger" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu">
+    <a href="work.html" aria-current="page">Lavori</a>
+    <a href="overview.html">Overview</a>
+    <a href="about.html">Info</a>
+  </nav>
+</div>
+
+<main id="project-detail" class="project-page">
+  <section class="project-header">
+    <a class="back-link" href="work.html">← Tutti i lavori</a>
+    <p class="eyebrow" id="project-category">Progetto</p>
+    <h1 id="project-title">Caricamento…</h1>
+  </section>
+  <section class="project-player" aria-label="Video del progetto">
+    <div id="project-player-mount"></div>
+  </section>
+  <section class="project-stills">
+    <div class="project-stills-heading">
+      <p class="eyebrow">Selezione visiva</p>
+      <h2>Stills del progetto</h2>
+    </div>
+    <div class="still-grid" id="project-still-grid"></div>
+    <p class="stills-empty" id="project-stills-empty">Le immagini del progetto verranno aggiunte qui.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="logo" href="index.html#top">Matteo Cordiner</a>
+  <a href="work.html">Tutti i lavori ↗</a>
+  <a href="overview.html">Overview ↗</a>
+  <a href="about.html#contatti">Contatti ↗</a>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
